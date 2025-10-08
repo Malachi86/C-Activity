@@ -1,0 +1,93 @@
+#include <iostream>
+#include <string>
+#include <iomanip>
+using namespace std;
+
+// STRUCTURE for Samgyupsal Packages
+struct Package {
+    string name;
+    float price;
+};
+
+int main() {
+    Package samgyupsal[5] = {
+        {"Pork Package", 1000.00},
+        {"Beef Package", 1500.00},
+        {"Chicken Package", 1200.00},
+        {"Seafoods Package", 1300.00},
+        {"All in One Package", 6000.00}
+    };
+
+    int choice;
+    char again;
+    float total = 0, payment, tax;
+
+    cout << "=============================================\n";
+    cout << "        🍴 Welcome to Pg. 13 Samgyupsal 🍴\n";
+    cout << "=============================================\n";
+
+    do {
+        // 👇 Ipakita ulit ang menu bawat order
+        cout << "\n✨ Samgyupsal Packages for Today ✨\n";
+        cout << "---------------------------------------------\n";
+        cout << "1. Pork Package       - Php 1000.00\n";
+        cout << "2. Beef Package       - Php 1500.00\n";
+        cout << "3. Chicken Package    - Php 1200.00\n";
+        cout << "4. Seafoods Package   - Php 1300.00\n";
+        cout << "5. All in One Package - Php 6000.00\n";
+        cout << "---------------------------------------------\n";
+
+        cout << "\nChoose your Samgyupsal Package from the Menu (1-5): ";
+        cin >> choice;
+
+        if (choice >= 1 && choice <= 5) {
+            cout << "\nYou ordered: " << samgyupsal[choice - 1].name 
+                 << " - Php " << fixed << setprecision(2) << samgyupsal[choice - 1].price << endl;
+            total += samgyupsal[choice - 1].price;
+        } else {
+            cout << "\n⚠️ Invalid choice! Please choose from 1 to 5.\n";
+        }
+
+        cout << "\nDo you want to order another package of Samgyupsal? (Y/N): ";
+        cin >> again;
+    } while (again == 'Y' || again == 'y');
+
+    // TAX & TOTAL CALCULATION
+    tax = total * 0.12;
+    float grandTotal = total + tax;
+
+    cout << "\n=============================================\n";
+    cout << "       🧾 Pg. 13 Samgyupsal Receipt 🧾\n";
+    cout << "=============================================\n";
+    cout << "Samgyupsal Price:  Php " << fixed << setprecision(2) << total << endl;
+    cout << "Tax (12%):         Php " << tax << endl;
+    cout << "---------------------------------------------\n";
+    cout << "Total Price:       Php " << grandTotal << endl;
+    cout << "---------------------------------------------\n";
+
+do {
+    cout << "Payment:           Php ";
+    cin >> payment;
+
+    if (payment < grandTotal) {
+        cout << "Insufficient payment, please try again.\n";
+    }
+} while (payment < grandTotal);
+int change = grandTotal - payment;
+
+if (change != 0)
+{
+    cout << "Change: " << change;
+}
+
+else {
+    cout << "You have payed the exact amount, Thank you.\n";
+}
+
+   
+    cout << "=============================================\n";
+    cout << "Thank you for ordering with us! Goodbye! 👋\n";
+    cout << "[Program finished]\n";
+
+    return 0;
+}
